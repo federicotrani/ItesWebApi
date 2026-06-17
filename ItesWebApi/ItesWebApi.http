@@ -1,0 +1,6 @@
+@ItesWebApi_HostAddress = http://localhost:5094
+
+GET {{ItesWebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
