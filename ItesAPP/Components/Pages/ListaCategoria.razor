@@ -1,0 +1,67 @@
+﻿@page "/listacategoria"
+@using ItesAPP.Models
+@inject HttpClient _http
+
+<h3>Lista de Categoria</h3>
+
+@if(!errorMessage.Equals(string.Empty))
+{
+    <div class="alert alert-danger" role="alert">
+        @errorMessage
+    </div>
+}
+
+@if (cargando)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var categoria in categorias)
+            {
+                <tr>
+                    <td>@categoria.Id</td>
+                    <td>@categoria.Nombre</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+
+@code {
+
+    List<Categoria> categorias = new List<Categoria>();
+
+    private bool cargando = true;
+
+    private string errorMessage = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    { 
+        cargando = true;
+        try
+        {
+            categorias = await _http.GetFromJsonAsync<List<Categoria>>("categoria");
+        }
+        catch (Exception ex)
+        {
+            categorias = [];
+            errorMessage = "Error al Consultar API";
+        }
+        finally
+        {
+            cargando = false;            
+        }
+
+    }
+
+}
